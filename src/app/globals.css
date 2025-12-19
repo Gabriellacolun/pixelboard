@@ -2,26 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  .pixel-box {
+    @apply border-4 border-pixel-dark shadow-pixel bg-white;
+  }
+  .pixel-btn-active:active {
+    @apply translate-x-1 translate-y-1 shadow-none;
   }
 }
 
+/* --- ANIMACIONES --- */
+
+/* 1. El fondo Aurora cambiante */
+@keyframes aurora-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 2. Nubes flotando (Cruzan la pantalla) */
+@keyframes cloud-float {
+  0% { transform: translateX(-200px); }
+  100% { transform: translateX(120vw); } /* 120vw asegura que salgan de la pantalla */
+}
+
+/* Animaciones del Conejito (Se mantienen) */
+@keyframes soft-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes twitch-left { 0%, 100% { transform: rotate(0deg); } 90% { transform: rotate(-5deg); } 95% { transform: rotate(5deg); } }
+
+.animate-soft-bounce { animation: soft-bounce 3s infinite ease-in-out; }
+.animate-blink { animation: blink 4s infinite; transform-origin: center; }
+.animate-ear-left { animation: twitch-left 5s infinite; transform-origin: bottom center; }
+
+
+/* --- ESTILOS DEL BODY (FONDO DEGRADADO) --- */
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply text-pastel-text font-pixel min-h-screen overflow-x-hidden;
+
+  /* Degradado suave gigante */
+  background: linear-gradient(-45deg, #FFF0F5, #F3E5F5, #E0F2F1, #FFF9C4);
+  background-size: 400% 400%;
+  animation: aurora-shift 20s ease infinite; /* Muy lento y relajante */
+  
+  position: relative;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* --- CLASES PARA LAS NUBES PIXELADAS --- */
+
+/* La forma de la nube (Dibujada con sombras) */
+.pixel-cloud-shape {
+  width: 10px; height: 10px; background: transparent; color: white;
+  box-shadow: 20px 0 0 0, 30px 0 0 0, 40px 0 0 0, 10px 10px 0 0, 50px 10px 0 0, 0px 20px 0 0, 60px 20px 0 0, 0px 30px 0 0, 60px 30px 0 0, 10px 40px 0 0, 20px 40px 0 0, 30px 40px 0 0, 40px 40px 0 0, 50px 40px 0 0;
 }
+
+/* Variaciones de velocidad */
+.animate-cloud-slow { animation: cloud-float 40s linear infinite; }
+.animate-cloud-normal { animation: cloud-float 25s linear infinite; }
+.animate-cloud-fast { animation: cloud-float 15s linear infinite; }
+
+/* Retrasos para que no salgan todas juntas (usamos valores negativos para que empiecen ya en pantalla) */
+.delay-1 { animation-delay: -5s; }
+.delay-2 { animation-delay: -15s; }
+.delay-3 { animation-delay: -28s; }
