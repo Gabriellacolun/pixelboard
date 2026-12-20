@@ -2,6 +2,8 @@
 
 Tablero Kanban web con estética pixel art para organizar tareas en columnas. Es la base de una futura herramienta de gestión de producción y mantenimiento para PyMEs: órdenes de trabajo, registro de paros e indicadores de planta.
 
+**Demo en vivo:** https://pixelboard-alpha.vercel.app
+
 ## Funcionalidades
 
 - Columnas y tareas con arrastrar y soltar (drag and drop), incluyendo reordenar columnas y mover tareas entre columnas.
