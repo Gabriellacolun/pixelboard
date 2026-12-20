@@ -4,7 +4,7 @@ Tablero Kanban web con estética pixel art para organizar tareas en columnas. Es
 
 **Demo en vivo:** https://pixelboard-alpha.vercel.app
 
-![Captura de pixelboard](https://s0.wp.com/mshots/v1/https%3A%2F%2Fpixelboard-alpha.vercel.app?w=1200)
+![Captura](docs/pixelboard-screenshot.png)
 
 ## Funcionalidades
 
